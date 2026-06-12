@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SATS 20th Anniversary & Vicennial Convocation (2007–2027)</title>
+    <style>
+        :root {
+            --primary: #0f172a;
+            --primary-light: #1e293b;
+            --accent: #b45309;
+            --accent-hover: #92400e;
+            --text-dark: #334155;
+            --text-light: #f8fafc;
+            --bg-light: #f1f5f9;
+            --bg-white: #ffffff;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+        }
+
+        /* Navigation Bar */
+        header {
+            background-color: var(--primary);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo-text {
+            color: var(--text-light);
+            font-weight: 700;
+            font-size: 1.25rem;
+            letter-spacing: 0.05em;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        nav a:hover {
+            color: var(--text-light);
+        }
+
+        .btn-cta {
+            background-color: var(--accent);
+            color: var(--text-light) !important;
+            padding: 0.5rem 1.25rem;
+            border-radius: 0.375rem;
+            font-weight: 600;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-cta:hover {
+            background-color: var(--accent-hover);
+        }
+
+        /* Hero Section */
+        .hero {
+            background-linear-gradient: rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.95);
+            background-color: var(--primary);
+            color: var(--text-light);
+            text-align: center;
+            padding: 6rem 2rem;
+            border-bottom: 4px solid var(--accent);
+        }
+
+        .hero-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+
+        .hero h2 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: #94a3b8;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: #cbd5e1;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        .hero-meta span {
+            background-color: var(--primary-light);
+            padding: 0.5rem 1rem;
+            border-radius: 0.25rem;
+            border: 1px solid #334155;
+        }
+
+        /* Layout Structure */
+        .main-container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2.5rem;
+        }
+
+        @media (max-width: 968px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        section {
+            background-color: var(--bg-white);
+            padding: 2.5rem;
+            border-radius: 0.5rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+        }
+
+        h3.section-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--accent);
+            padding-left: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Schedule Timeline */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .day-card {
+            background-color: var(--bg-light);
+            padding: 1.5rem;
+            border-radius: 0.375rem;
+            border-left: 4px solid var(--primary);
+        }
+
+        .day-title {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Pricing Grid */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .price-card {
+            border: 1px solid var(--border);
+            border-radius: 0.375rem;
+            padding: 1.5rem;
+            text-align: center;
+            background-color: var(--bg-light);
+            transition: transform 0.2s;
+        }
+
+        .price-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent);
+        }
+
+        .price-val {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin: 0.5rem 0;
+        }
+
+        .price-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.65rem 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 0.25rem;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.15);
+        }
+
+        .btn-submit {
+            background-color: var(--primary);
+            color: var(--text-light);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.25rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.2s;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-light);
+        }
+
+        /* Sidebar Widgets */
+        aside {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .widget {
+            background-color: var(--bg-white);
+            padding: 2rem;
+            border-radius: 0.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .widget-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        /* Progress Bar */
+        .progress-bar-container {
+            background-color: var(--bg-light);
+            border-radius: 9999px;
+            height: 12px;
+            margin: 1rem 0 0.5rem 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background-color: var(--accent);
+            height: 100%;
+            width: 45%; /* Dynamic initialization width */
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: #94a3b8;
+            padding: 3rem 2rem;
+            margin-top: 5rem;
+            border-top: 4px solid var(--accent);
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .footer-compliance {
+            background-color: var(--primary-light);
+            padding: 1rem;
+            border-radius: 0.25rem;
+            border-left: 3px solid #dc2626;
+            color: #cbd5e1;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo-text">SATS VICENNIAL</div>
+            <nav>
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#schedule">Schedule</a></li>
+                    <li><a href="#tariffs">Tariffs</a></li>
+                    <li><a href="#alumni">Alumni Portal</a></li>
+                    <li><a href="#giving">Giving</a></li>
+                    <li><a href="#giving" class="btn-cta">Sponsor Event</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="hero">
+        <div class="hero-container">
+            <h1>20 Years of God’s Faithfulness</h1>
+            <h2>"Two Decades of Faithful Ministry, Equipping Leaders for the Great Commission"</h2>
+            <p>Join the South Asia Theological Seminary (SATS) in Bangalore as we commemorate a historic milestone of training, equipping, and deploying frontline ministers across India and neighboring regions.</p>
+            <div class="hero-meta">
+                <span>🗓️ Year 2027</span>
+                <span>📍 Bangalore, India</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-container">
+        
+        <main>
+            
+            <section id="about">
+                <h3 class="section-title">About the Milestone</h3>
+                <p style="margin-bottom: 1rem;">Since its inception in 2007, South Asia Theological Seminary (SATS) has been steadfastly dedicated to its vision of establishing an influential center for theological education, missiological research, and practical ministry training[cite: 193, 222]. Over two full decades, SATS has deployed thousands of frontline ministers, kingdom workers, and marketplace leaders across the South Asian landscape[cite: 221].</p>
+                <p>This vicennial celebration serves as an administrative blueprint and shared baseline for our continuing future missiological impact across the global landscape[cite: 216, 309].</p>
+            </section>
+
+            <section id="schedule">
+                <h3 class="section-title">Official Event Schedule</h3>
+                <div class="timeline">
+                    <div class="day-card">
+                        <div class="day-title">Day 1: 2-Day National Theological Seminar (Part I)</div>
+                        <p>Focus: Academic and practical ministry workshops. Engaging intensive lectures and panel updates designed to navigate contemporary challenges in pastoral leadership and cross-cultural missions across regional fields[cite: 195, 226].</p>
+                    </div>
+                    <div class="day-card">
+                        <div class="day-title">Day 2: Seminar (Part II) & Landmark Alumni Meet</div>
+                        <p><strong>Morning Session:</strong> Conclusion of the Theological Seminar alongside interactive panels addressing biblical fidelity in pluralistic contexts[cite: 196, 228].</p>
+                        <p style="margin-top: 0.5rem;"><strong>Evening Session:</strong> The Grand Alumni Meet. A strategic platform for networking, sharing powerful field testimonies, and formally inaugurating the permanent SATS Alumni Association[cite: 197, 198].</p>
+                    </div>
+                    <div class="day-card">
+                        <div class="day-title">Day 3: 20th Anniversary Vicennial Graduation Ceremony</div>
+                        <p>Focus: Formal Convocation Service. Celebrating current graduates alongside custom segments honoring distinguished alumni, trailblazers, and pioneers who have exhibited exceptional structural resilience in the field[cite: 199, 238].</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tariffs">
+                <h3 class="section-title">Official Registration & Sponsorship Fees</h3>
+                <p>To preserve institutional transparency and ensure rigorous adherence to central budget policies, the administration has finalized the following contribution and billing tiers[cite: 206]:</p>
+                
+                <div class="pricing-grid">
+                    <div class="price-card">
+                        <div class="price-label">Alumni Registration</div>
+                        <div class="price-val">₹500/-</div>
+                        <p style="font-size: 0.8rem; color: #64748b;">Covers commemorative souvenir kit & grand alumni dinner access[cite: 208].</p>
+                    </div>
+                    <div class="price-card">
+                        <div class="price-label">Magazine Ad (Full Page)</div>
+                        <div class="price-val">₹1,000/-</div>
+                        <p style="font-size: 0.8rem; color: #64748b;">Full-page custom print advertisement slot in the Special Souvenir[cite: 207].</p>
+                    </div>
+                    <div class="price-card">
+                        <div class="price-label">Magazine Ad (Half Page)</div>
+                        <div class="price-val">₹500/-</div>
+                        <p style="font-size: 0.8rem; color: #64748b;">Half-page horizontal advertisement or congratulatory message slot[cite: 207].</p>
+                    </div>
+                    <div class="price-card">
+                        <div class="price-label">Special Article Page</div>
+                        <div class="price-val">₹1,000/-</div>
+                        <p style="font-size: 0.8rem; color: #64748b;">1-page curated layout slot for individual faculty/alumni field research[cite: 202].</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="alumni">
+                <h3 class="section-title">Landmark Alumni Reunion Portal</h3>
+                <p style="margin-bottom: 1.5rem;">Welcome home, SATS Graduates! Please complete the registration framework below to secure your seat at the Grand Alumni Meet and claim your commemorative souvenir kit[cite: 208, 334].</p>
+                
+                <form onsubmit="event.preventDefault(); alert('In processing. Redirecting to secure gateway...');">
+                    <div class="form-group">
+                        <label for="alumni-name">Full Name</label>
+                        <input type="text" id="alumni-name" class="form-control" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="alumni-year">Year of Graduation</label>
+                            <select id="alumni-year" class="form-control" required>
+                                <option value="">Select Year</option>
+                                <script>
+                                    for(let y=2007; y<=2026; y++) {
+                                        document.write('<option value="'+y+'">'+y+'</option>');
+                                    }
+                                </script>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="alumni-field">Current Field Location</label>
+                            <input type="text" id="alumni-field" class="form-control" placeholder="State/Country" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="alumni-testimony">Field Testimony (Brief Summary for Directory Publication)</label>
+                        <textarea id="alumni-testimony" class="form-control" rows="3" placeholder="Share how God has used your ministry..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Process Alumni Registration (₹500/-)</button>
+                </form>
+            </section>
+
+            <section id="giving">
+                <h3 class="section-title">Digital Giving & Sponsorship Hub</h3>
+                <p style="margin-bottom: 1.5rem;">To safeguard the central academic fund, the finance sub-committee manages decentralized digital collection streams[cite: 206, 297]. Select your track below to contribute towards the ₹100,000/- optimized budget[cite: 205].</p>
+                
+                <form onsubmit="event.preventDefault(); alert('Redirecting to secure gateway channel...');">
+                    <div class="form-group">
+                        <label for="sponsor-track">Select Campaign Track</label>
+                        <select id="sponsor-track" class="form-control" required>
+                            <option value="">Choose an option...</option>
+                            <option value="full">Magazine Advertisement - Full Page (₹1,000/-)</option>
+                            <option value="half">Magazine Advertisement - Half Page (₹500/-)</option>
+                            <option value="article">Special Research Article - 1 Page (₹1,000/-)</option>
+                            <option value="patron">Patron Co-Sponsorship (Custom Amount)</option>
+                            <option value="church">Church Anniversary Free-will Offering</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="sponsor-file">Upload Advertisement Layout / Greeting Text (High-Resolution Vector/PDF only)</label>
+                        <input type="file" id="sponsor-file" class="form-control">
+                        <small style="color: #64748b; font-size: 0.8rem; display: block; margin-top: 0.25rem;">* Note: Low-resolution visual outputs will not be permitted[cite: 214].</small>
+                    </div>
+                    <button type="submit" class="btn-submit" style="background-color: var(--accent);">Proceed to Secure Payment</button>
+                </form>
+
+                <div style="margin-top: 2rem; padding: 1.5rem; background-color: #fffbeb; border: 1px dashed #f59e0b; border-radius: 0.375rem; text-align: center;">
+                    <h4 style="color: #b45309; margin-bottom: 0.5rem;">🇮🇳 Direct Scan via UPI Gateways</h4>
+                    <p style="font-size: 0.9rem; color: #78350f; margin-bottom: 1rem;">Local churches and well-wishers across India can instantly process low-tariff transfers using Razorpay, Cashfree, or Instamojo direct pipelines[cite: 287, 288].</p>
+                    <div style="background-color: #64748b; width: 140px; height: 140px; margin: 0 auto; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 0.8rem; border-radius: 0.25rem;">[ UPI QR CODE GATEWAY ]</div>
+                </div>
+            </section>
+
+        </main>
+
+        <aside>
+            
+            <div class="widget">
+                <h4 class="widget-title">President's Welcome</h4>
+                <p style="font-size: 0.9rem; font-style: italic; color: var(--text-dark);">"Welcome to our historic vicennial milestone. For twenty full decades, SATS has pursued an unchanging mandate to empower kingdom workers and marketplace leaders. This three-day celebration is a baseline for our future missiological impact. Join us in prayer, fellowship, and celebration." [cite: 309]</p>
+                <p style="font-size: 0.85rem; font-weight: 700; margin-top: 0.75rem; color: var(--primary); text-align: right;">— SATS Board of Administration [cite: 217]</p>
+            </div>
+
+            <div class="widget">
+                <h4 class="widget-title">Event Ledger Progress</h4>
+                <p style="font-size: 0.9rem;">Tracking community mobilization against our institutional optimized event budget cap[cite: 205].</p>
+                <div class="progress-bar-container">
+                    <div class="progress-bar"></div>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600;">
+                    <span>Goal: ₹100,000/- [cite: 205]</span>
+                    <span style="color: var(--accent);">Active Drive</span>
+                </div>
+            </div>
+
+            <div class="widget">
+                <h4 class="widget-title">Key Components</h4>
+                <ul style="list-style: none; font-size: 0.9rem; display: flex; flex-direction: column; gap: 0.5rem;">
+                    <li>📖 <strong>20th Anniversary Souvenir:</strong> Tracking historical timelines and pioneering field archives[cite: 201, 202].</li>
+                    <li>🎖️ <strong>Pioneer Recognition:</strong> Public award plaques and shawls during the convocation[cite: 203, 206].</li>
+                    <li>🌐 <strong>Global Delegation:</strong> USA affiliate directors & sister institutional leads arriving in Bangalore[cite: 204].</li>
+                </ul>
+            </div>
+
+        </aside>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div>
+                <h4 style="color: var(--text-light); margin-bottom: 0.75rem;">SATS Administrative Office</h4>
+                <p style="font-size: 0.9rem; margin-bottom: 1rem;">South Asia Theological Seminary, Bangalore, India[cite: 219].</p>
+                <p style="font-size: 0.8rem;">Inquiries: For queries regarding editorial submission rules, venue allocations, or online registration confirmation tokens, connect with the authorized sub-committees[cite: 217].</p>
+            </div>
+            <div>
+                <div class="footer-compliance">
+                    <strong>🔒 ACADEMIC AUDIT INTEGRITY:</strong> The registry is conducting a complete, verbatim review of all graduation files and transcript ledgers[cite: 211]. No candidate will be cleared for the vicennial convocation without absolute documentation compliance[cite: 212].
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #334155; font-size: 0.8rem;">
+            © 2027 South Asia Theological Seminary. All Rights Reserved. Master Proposal Layout Framework[cite: 216].
+        </div>
+    </footer>
+
+</body>
+</html>
